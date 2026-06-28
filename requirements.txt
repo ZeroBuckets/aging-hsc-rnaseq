@@ -1,0 +1,7 @@
+grein_loader
+pydeseq2
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
