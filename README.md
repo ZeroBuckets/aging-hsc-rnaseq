@@ -7,17 +7,16 @@ human hematopoietic stem cells (HSCs), implemented entirely in Python.
 
 Re-analysis of the public dataset **GSE104406**, comparing bone-marrow hematopoietic
 stem cells from **young (18–30 yr, n = 10)** and **aged (65–75 yr, n = 10)** human donors.
-Using **PyDESeq2**, I identified Significantly changed genes genes significantly differentially expressed with
-age (adjusted *p* < 0.05, |log2 fold change| > 1), recovering known aging biology — including
-downregulation of *LMNA* (lamin A/C, mutated in Hutchinson–Gilford progeria) and upregulation
+Using **PyDESeq2**, I identified Significantly changed genes significantly differentially expressed with
+age (adjusted *p* < 0.05, |log2 fold change| > 1), recovering known downregulation of *LMNA* (lamin A/C, mutated in Hutchinson–Gilford progeria) and upregulation
 of *IDH1* (associated with age-related clonal hematopoiesis).
 
 ## Key findings
 
-- **Down with age:** *LMNA*, *BHLHE40*, *PDE4B*, *RASGEF1B* — notably *LMNA*, central to
+- **Down with age:** *LMNA*, *BHLHE40*, *PDE4B*, *RASGEF1B*, notably *LMNA*, central to
   nuclear-envelope integrity and premature-aging syndromes.
 - **Up with age:** *IDH1*, *GIMAP5*, *CYP26B1*, *FUCA1*, and interferon-response genes
-  (*IFIT3*) — consistent with clonal hematopoiesis and an "inflammaging" signature.
+  (*IFIT3*), consistent with clonal hematopoiesis and an "inflammaging" signature.
 - In unsupervised PCA, samples separate by age along PC1.
 
 ## Methods
@@ -31,13 +30,13 @@ of *IDH1* (associated with age-related clonal hematopoiesis).
 - **Visualization:** PCA (scikit-learn), volcano plot, and a clustered heatmap (seaborn) of
   the top differentially expressed genes.
 
-## A note on rigor (sex confound)
+## A note on Sex confounding variable
 
 The original cohort is sex-imbalanced: the young group is mostly male and the aged group is
 almost entirely female. An initial model without sex returned Y-chromosome genes (e.g.,
 *EIF1AY*) as false "aging" hits. Adding sex as a covariate removed these artifacts while
 retaining genuine age-associated genes such as *LMNA*. In the heatmap, the three young samples
-that cluster separately from the rest are the three young **females** — a direct illustration
+that cluster separately from the rest are the three young **females**, a direct illustration
 of why sex had to be modeled.
 
 ## Limitations
@@ -51,8 +50,7 @@ of why sex had to be modeled.
 ## Reproducing this analysis
 
 Open `GSE104406_aging_HSC_DE.ipynb` in [Google Colab](https://colab.research.google.com/)
-and run the cells top to bottom. The data downloads automatically via `grein_loader` — no
-manual download required. Dependencies are listed in `requirements.txt`.
+and run the cells top to bottom. The data downloads automatically via `grein_loader`. Dependencies are listed in `requirements.txt`.
 
 ## Repository contents
 
@@ -62,15 +60,15 @@ manual download required. Dependencies are listed in `requirements.txt`.
 
 ## Figures
 
-**Principal component analysis — samples separate by age along PC1**
+**Principal component analysis: samples separate by age along PC1**
 
 ![PCA](figures/pca.png)
 
-**Volcano plot — differentially expressed genes with aging**
+**Volcano plot: differentially expressed genes with aging**
 
 ![Volcano plot](figures/volcano.png)
 
-**Clustered heatmap — top differentially expressed genes**
+**Clustered heatmap: top differentially expressed genes**
 
 ![Heatmap](figures/heatmap.png)
 
